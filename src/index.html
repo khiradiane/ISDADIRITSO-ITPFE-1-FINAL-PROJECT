@@ -4,44 +4,136 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>IsdaDiretso — Fresh seafood pre-orders from Mati City</title>
-  <meta name="description" content="Pre-order fresh seafood directly from Mati City fisherfolk.">
+  <title>IsdaDiretso — Fresh seafood from Mati City</title>
+  <meta name="description" content="Pre-order seafood directly from Mati City fisherfolk.">
   <link rel="icon" href="img/favicon.png">
   <link rel="stylesheet" href="css/style.css">
   <script type="module" src="js/controller.js"></script>
 </head>
 <body data-page="catalog">
   <a class="skip-link" href="#main">Skip to main content</a>
+
   <header class="site-header">
     <div class="container">
-      <a class="brand" href="index.html"><img src="img/logo.svg" alt="" width="40" height="40">IsdaDiretso</a>
+      <a class="brand" href="index.html">
+        <img src="img/logo.svg" alt="" width="40" height="40">
+        IsdaDiretso
+      </a>
       <nav class="nav" aria-label="Main">
         <ul>
-          <li><a href="index.html" aria-current="page">Catalog</a></li>
+          <li><a href="#catalog">Catalog</a></li>
+          <li><a href="#catalog">Browse</a></li>
           <li data-auth="seller" hidden><a href="product-form.html">Sell seafood</a></li>
-          <li data-auth="seller" hidden><a href="manage-listings.html">Manage listings</a></li>
-          <li><a href="cart.html">Pre-order cart <span class="count" data-field="cartCount">0</span></a></li>
           <li data-auth="user" hidden><a href="orders.html">My orders</a></li>
           <li data-auth="guest"><a href="login.html">Log in</a></li>
           <li data-auth="guest"><a href="register.html">Register</a></li>
-          <li data-auth="user" hidden><button class="nav__button" type="button" data-action="logout">Log out <span class="small" data-field="userName"></span></button></li>
+          <li data-auth="user" hidden>
+            <button class="nav__button" type="button" data-action="logout">
+              Log out <span class="small" data-field="userName"></span>
+            </button>
+          </li>
         </ul>
       </nav>
     </div>
   </header>
 
   <main id="main">
+
+    <section class="home-hero">
+      <img class="home-hero__image"
+        src="img/hero.webp"
+        alt="Local fisherfolk bringing their fishing boat and catch ashore">
+      <div class="home-hero__overlay">
+        <div class="container home-hero__content">
+          <p class="home-eyebrow">FROM LOCAL WATERS TO YOUR TABLE</p>
+          <h1>Fresh catch. Direct to your doorstep.</h1>
+          <p>
+            Pre-order seafood from Mati City fisherfolk before the boats land,
+            then choose delivery or pickup at the seller's stall.
+          </p>
+          <div class="home-hero__buttons">
+            <a class="btn" href="#catalog">Browse seafood</a>
+            <a class="btn home-btn-outline" href="register.html">Become a seller</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-features container" aria-label="Our features">
+      <article class="home-feature-card">
+        <h2>Approved sellers</h2>
+        <p>Every stall is checked by an admin.</p>
+      </article>
+
+      <article class="home-feature-card">
+        <h2>Order by the deadline</h2>
+        <p>Reserve tomorrow's catch today.</p>
+      </article>
+
+      <article class="home-feature-card">
+        <h2>Delivery or pickup</h2>
+        <p>Free delivery from ₱1,500.</p>
+      </article>
+    </section>
+
+    <section class="home-fisherfolk container">
+      <div class="home-fisherfolk__content">
+        <p class="home-eyebrow">SUPPORT LOCAL FISHERFOLK</p>
+        <h2>Every order supports a local fishing family.</h2>
+        <p>Catch from Pujada Bay, Dahican and Matiao.</p>
+      </div>
+    </section>
+
+    <section class="home-catch container" aria-labelledby="catch-title">
+      <div class="home-section-heading">
+        <div>
+          <p class="home-eyebrow">FRESH FROM LOCAL WATERS</p>
+          <h2 id="catch-title">Order before these deadlines</h2>
+          <p>
+            Open for pre-order now, closing soonest first,
+            one from each kind of seafood.
+          </p>
+        </div>
+        <a class="home-view-all" href="#catalog">View all seafood →</a>
+      </div>
+
+      <div class="home-catch-grid">
+        <a class="home-catch-card" href="#catalog">
+          <img src="img/products/tuna.webp" alt="Fresh fish">
+          <span>Fish</span>
+        </a>
+
+        <a class="home-catch-card" href="#catalog">
+          <img src="img/products/crab.webp" alt="Fresh crabs">
+          <span>Crabs</span>
+        </a>
+
+        <a class="home-catch-card" href="#catalog">
+          <img src="img/products/seaweed.webp" alt="Fresh seaweed">
+          <span>Seaweed</span>
+        </a>
+
+        <a class="home-catch-card" href="#catalog">
+          <img src="img/products/squid.webp" alt="Fresh squid">
+          <span>Squid</span>
+        </a>
+      </div>
+    </section>
+
     <section class="section" id="catalog" aria-labelledby="catalog-title">
       <div class="container">
         <div class="section-head">
-          <h2 id="catalog-title">Available catch</h2>
+          <h2 id="catalog-title">Available seafood</h2>
           <p class="muted" id="result-count" aria-live="polite"></p>
         </div>
+
         <form class="filters" id="filter-form" role="search">
           <div class="field">
-            <label for="search">Search listings</label>
-            <input type="search" id="search" name="search" placeholder="e.g. tuna, crab" autocomplete="off">
+            <label for="search">Search seafood</label>
+            <input type="search" id="search" name="search"
+              placeholder="e.g. tuna, crab" autocomplete="off">
           </div>
+
           <div class="field">
             <label for="category">Category</label>
             <select id="category" name="category">
@@ -49,10 +141,12 @@
             </select>
           </div>
         </form>
+
         <div class="product-grid" id="product-list" aria-live="polite"></div>
         <nav class="pagination" id="pagination" aria-label="Catalog pages"></nav>
       </div>
     </section>
+
   </main>
 
   <footer class="site-footer">

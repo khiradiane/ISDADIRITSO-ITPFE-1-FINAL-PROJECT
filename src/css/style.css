@@ -367,3 +367,216 @@ textarea:focus { outline: 3px solid rgba(31, 95, 159, 0.25); border-color: var(-
 .status--pending { background: var(--orange-100); color: var(--orange-700); }
 .status--confirmed, .status--completed { background: var(--green-100); color: var(--green-700); }
 .status--cancelled { background: var(--red-100); color: var(--red-600); }
+
+/* ---------- IsdaDiretso homepage ---------- */
+
+.home-hero {
+  position: relative;
+  min-height: 520px;
+  overflow: hidden;
+  background: #153b45;
+}
+
+.home-hero__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.home-hero__overlay {
+  position: relative;
+  z-index: 1;
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(
+    90deg,
+    rgba(8, 34, 39, 0.88),
+    rgba(8, 34, 39, 0.48),
+    rgba(8, 34, 39, 0.08)
+  );
+}
+
+.home-hero__content {
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+  color: white;
+  max-width: 1200px;
+}
+
+.home-hero__content h1 {
+  max-width: 700px;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  line-height: 1.08;
+  margin: 0.8rem 0 1rem;
+}
+
+.home-hero__content > p:not(.home-eyebrow) {
+  max-width: 590px;
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+
+.home-eyebrow {
+  color: #d5a85c;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.home-hero__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 1.7rem;
+}
+
+.home-btn-outline {
+  background: transparent;
+  color: white;
+  border: 1px solid white;
+}
+
+.home-features {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.2rem;
+  padding-top: 2.5rem;
+  padding-bottom: 2.5rem;
+}
+
+.home-feature-card {
+  padding: 1.5rem;
+  border: 1px solid #e2e8e5;
+  border-radius: 12px;
+  background: white;
+}
+
+.home-feature-card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.5rem;
+}
+
+.home-feature-card p {
+  margin: 0;
+  color: #64736f;
+  line-height: 1.6;
+}
+
+.home-fisherfolk {
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+  margin-top: 0.5rem;
+  margin-bottom: 2rem;
+  background: #edf4ef;
+  border-radius: 14px;
+}
+
+.home-fisherfolk__content {
+  max-width: 760px;
+  padding: 1rem 2rem;
+}
+
+.home-fisherfolk h2 {
+  font-size: clamp(1.8rem, 4vw, 2.7rem);
+  line-height: 1.2;
+  margin: 0.5rem 0;
+}
+
+.home-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.home-section-heading h2 {
+  margin: 0.4rem 0;
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+}
+
+.home-section-heading p:not(.home-eyebrow) {
+  color: #64736f;
+  max-width: 650px;
+}
+
+.home-view-all {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.home-catch {
+  padding-top: 2.5rem;
+  padding-bottom: 3rem;
+}
+
+.home-catch-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.home-catch-card {
+  position: relative;
+  min-height: 210px;
+  overflow: hidden;
+  border-radius: 12px;
+  color: white;
+  background: #153b45;
+}
+
+.home-catch-card img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  transition: transform 0.25s ease;
+}
+
+.home-catch-card:hover img {
+  transform: scale(1.05);
+}
+
+.home-catch-card span {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 2.5rem 1rem 1rem;
+  font-size: 1.2rem;
+  font-weight: 800;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+}
+
+@media (max-width: 700px) {
+  .home-features {
+    grid-template-columns: 1fr;
+  }
+
+  .home-catch-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-section-heading {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .home-hero,
+  .home-hero__overlay {
+    min-height: 470px;
+  }
+}
+
+@media (max-width: 420px) {
+  .home-catch-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+  }
+
+  .home-catch-card,
+  .home-catch-card img {
+    min-height: 150px;
+    height: 150px;
+  }
+}
